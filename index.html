@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carnet de Juliette</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="date" id="date">Mardi 24 novembre</span>
+    <h1>Bonjour Juliette</h1>
+    <p class="hello-mantra" id="helloMantra"></p>
+    <span class="demo">Version d'essai : tâches et objectifs fictifs</span>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Vues">
+    <button type="button" role="tab" id="tabDay" aria-selected="true" aria-controls="viewDay">Ma journée</button>
+    <button type="button" role="tab" id="tabMail" aria-selected="false" aria-controls="viewMail">Mails <span class="badge" id="mailBadge" hidden>0</span></button>
+  </div>
+
+  <div class="view" id="viewMail" role="tabpanel" aria-labelledby="tabMail" hidden>
+    <section aria-labelledby="h-mail">
+      <h2 id="h-mail">Coller des mails <small>école, chorale, activités…</small></h2>
+      <textarea id="mailInput" placeholder="Colle ici un ou plusieurs mails, même 70 d'un coup."></textarea>
+      <div class="row">
+        <button class="drop" id="mailGo" type="button">Lire les mails</button>
+        <button class="ghost" id="mailDemo" type="button">Essayer un exemple</button>
+      </div>
+      <p class="hint" id="mailStatus">Je repère les dates et la phrase qui va avec. Les mails sans date sont ignorés.</p>
+    </section>
+
+    <section aria-labelledby="h-ask">
+      <h2 id="h-ask">À ajouter à l'agenda ? <small id="askCount"></small></h2>
+      <ul id="mailList"></ul>
+    </section>
+  </div>
+
+  <div class="view" id="viewDay" role="tabpanel" aria-labelledby="tabDay">
+  <section aria-labelledby="h-drop">
+    <h2 id="h-drop">Déposer <small>dès que ça te passe par la tête</small></h2>
+    <textarea id="input" placeholder="Ex. : Tango boite de l'antérieur droit, appeler le véto"></textarea>
+    <div class="row">
+      <button class="mic" id="mic" type="button" aria-label="Dicter">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="none"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+      </button>
+      <button class="drop" id="drop" type="button">Déposer</button>
+    </div>
+    <p class="hint" id="hint">Une tâche par ligne. Je trie et je rattache à un objectif.</p>
+  </section>
+
+  <div class="filters" role="group" aria-label="Filtrer">
+    <button type="button" data-filter="" aria-pressed="true">Tout</button>
+    <button type="button" data-filter="terrain" aria-pressed="false">🐴 Terrain</button>
+    <button type="button" data-filter="bureau" aria-pressed="false">💻 Bureau</button>
+    <button type="button" data-filter="perso" aria-pressed="false">🏡 Perso</button>
+  </div>
+
+  <section class="urgbox" id="urgSec" aria-labelledby="h-urg">
+    <h2 id="h-urg">Urgence <small>animal en jeu ou argent sous 48 h</small></h2>
+    <ul id="urgList"></ul>
+  </section>
+
+  <section aria-labelledby="h-today">
+    <h2 id="h-today">Aujourd'hui <small class="slots" id="slots">3 / 3</small></h2>
+    <ul id="todayList"></ul>
+  </section>
+
+  <section aria-labelledby="h-later">
+    <h2 id="h-later">Plus tard <small>semaine, planifier, déléguer, refuser</small></h2>
+    <div class="night" id="nightNote" hidden>Après 19 h : les sujets de pension attendent demain 8 h.</div>
+    <ul id="laterList"></ul>
+  </section>
+
+  <section class="why" aria-labelledby="h-why">
+    <h2 id="h-why">Pourquoi je le fais <small>exemples à remplacer</small></h2>
+    <p class="mantra" id="mantra"></p>
+    <button class="next" id="nextMantra" type="button">Autre phrase</button>
+    <div class="goals" id="goals"></div>
+  </section>
+  </div>
+
+  <div class="foot">
+    <label><input type="checkbox" id="evening"> Voir après la sortie d'école</label>
+    <button type="button" id="reset">Remettre l'exemple</button>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
